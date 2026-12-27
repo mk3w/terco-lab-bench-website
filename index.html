@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terco Lab Bench: the electrical machines lab on your computer</title>
+<meta name="description" content="A Windows app of the electrical machines lab. 41 units, 49 wired experiments, real solved readings, and a class mode for the whole room.">
+<meta name="theme-color" content="#1d2124">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terco Lab Bench">
+<meta property="og:description" content="Wire the electrical machines lab on your own computer. 41 units, 49 experiments, one class.">
+<meta property="og:image" content="https://mk3w.github.io/terco-lab-bench-website/img/share.jpg">
+<meta property="og:url" content="https://mk3w.github.io/terco-lab-bench-website/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mk3w.github.io/terco-lab-bench-website/">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="duct" aria-hidden="true"><svg class="duct-run"><defs>
+<pattern id="dots" width="60" height="26" patternUnits="userSpaceOnUse"><g fill="#fff"><rect x="10.5" y="4" width="3" height="11" rx="1.5"/><rect x="28.5" y="4" width="3" height="11" rx="1.5"/><rect x="46.5" y="4" width="3" height="11" rx="1.5"/></g></pattern></defs>
+<g class="sx"><g class="cb"><rect x="7" y="-40" width="10" height="4000" fill="#e0342b"/><rect x="25" y="-40" width="10" height="4000" fill="#f2c21b"/><rect x="43" y="-40" width="10" height="4000" fill="#2f7be8"/></g>
+<rect class="flow" x="0" y="-40" width="60" height="4000" fill="url(#dots)"/></g></svg></div>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="36" height="36">Terco Lab Bench</a>
+  <nav aria-label="Page"><a href="#equipment">Equipment</a><a href="#experiments">Experiments</a><a href="#class">Class</a><a href="#report">Report</a><a href="#questions">Questions</a></nav>
+  <a class="btn small" href="#download">Download</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1>Stop waiting for the machine.</h1>
+  <div class="hero-in">
+    <p class="lead">Terco Lab Bench is a Windows app of the electrical machines lab. Every student gets a bench of their own: wire it, switch it on, and read what the circuit gives.</p>
+    <div class="get"><a class="btn" data-installer href="#download">Download for Windows</a><p>Version <span data-v>1.11.0</span>, <span data-size>126 MB</span><br>Windows 10 or 11, 64-bit</p></div>
+  </div>
+  <div class="bench" id="bench">
+    <svg id="world" role="group" aria-label="A small bench to wire: a power pack, a power meter and a motor"></svg>
+    <div class="ctl" data-ui>
+      <p id="say" role="status">This bench works. Drag the three loose cables to <b>U1</b>, <b>V1</b> and <b>W1</b> on the motor, then switch the load on.</p>
+      <div class="ctl-row"><button id="sw" class="load" type="button" aria-pressed="false">LOAD OFF</button><button id="auto" class="plain" type="button">Wire it for me</button><button id="redo" class="plain" type="button" hidden>Take the cables out</button></div>
+      <label id="ldl" hidden>Load on the shaft <output id="ldo">0 %</output><input id="ld" type="range" min="0" max="100" step="25" value="0"></label>
+    </div>
+  </div>
+</section>
+
+<section class="film">
+  <div class="film-t">
+    <h2>One lab machine. A whole class.</h2>
+    <p>In the real lab, most of the group watches while one student wires. Here everyone has the full bench at the same time. This one runs an induction motor against a coupled DC generator. As the load resistor climbs to 100&nbsp;%, the torque, the speed and the line current all follow, because the app solves the circuit again each time.</p>
+  </div>
+  <video data-play muted loop playsinline preload="none" poster="img/bench-film.webp" width="1920" height="640" aria-label="A running bench: the motor slows and its current grows as the load resistor climbs"><source src="media/bench.mp4" type="video/mp4"></video>
+  <ul class="count">
+    <li><b>41</b> units you can put on the bench</li>
+    <li><b>49</b> experiments, already wired if you want</li>
+    <li><b>5</b> courses, from bridges to drives</li>
+  </ul>
+</section>
+
+<section class="faults" id="mistakes">
+  <div class="faults-l">
+    <h2>Make the expensive mistakes here.</h2>
+    <p class="body">A motor that burns out in the app costs one click on Repair. Point at a mistake to see what the bench does.</p>
+    <div class="flist" role="group" aria-label="Mistakes">
+      <button type="button" data-f="phase" aria-pressed="true"><b>Forget one phase</b><span>The motor hums and does not start. 28.2&nbsp;A flows, and the meter shows OL.</span></button>
+      <button type="button" data-f="check"><b>Ask what is wrong</b><span>Check wiring names the socket: W1 is not connected to any supply line.</span></button>
+      <button type="button" data-f="swap"><b>Swap two phases</b><span>The motor runs anticlockwise. Everything else reads the same.</span></button>
+      <button type="button" data-f="short"><b>Short two phases</b><span>The breaker trips at once and stays out until you reset it.</span></button>
+      <button type="button" data-f="burn"><b>Lock the rotor and leave it</b><span>18.8 A in a winding rated 3.5 A. At 180&nbsp;°C it burns out.</span></button>
+    </div>
+  </div>
+  <figure class="fshot"><img id="fimg" src="img/f/phase.webp" width="1500" height="1288" alt="The bench in dark mode with one phase missing: two cables glow, the third is dead"></figure>
+</section>
+
+<section class="gear" id="equipment">
+  <div class="gear-h">
+    <h2>The storeroom, socket for socket.</h2>
+    <p>All 41 units, drawn from the front at the same scale. Every socket and switch works. Open one to see its data and where each value comes from.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Show"></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="exps" id="experiments">
+  <h2>49 experiments, wired and ready.</h2>
+  <p class="body">Start from an empty bench or open the finished circuit. Each experiment has its aim, theory, connections, steps, questions and a results table that exports to Excel.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Course"></div>
+  <div class="exp-g"><div id="elist"></div><div class="eprev" id="eprev"><img id="eimg" alt="" decoding="async"><h3 id="et"></h3><p id="ea"></p><p class="em" id="em"></p></div></div>
+</section>
+
+<section class="hand">
+  <div class="hand-t">
+    <h2>A hand shows the next socket.</h2>
+    <p>Every experiment has a guided tutorial. The hand points at the unit to take, then at both ends of each cable, then at the switch and the reading.</p>
+    <p>Put a cable in the wrong place and it tells you which one to take out. Press Do it for me when you are stuck, or hide the hand when you are not.</p>
+  </div>
+  <video data-play muted loop playsinline preload="none" poster="img/hand.webp" width="1440" height="810" aria-label="The guided tutorial wiring a no-load test"><source src="media/tutorial.mp4" type="video/mp4"></video>
+</section>
+
+<section class="graphs">
+  <h2>The curves, from the same bench.</h2>
+  <div class="gr">
+    <figure class="g1"><img loading="lazy" src="img/g-torque.webp" width="747" height="434" alt="Torque against speed with the working point at 1447 rpm and 7.81 Nm"><figcaption>Torque against speed. The dot is the motor you are running, at 1447 rpm.</figcaption></figure>
+    <figure><img loading="lazy" src="img/g-eff.webp" width="760" height="434" alt="Efficiency and power factor against shaft power"><figcaption>Efficiency and power factor, with your own readings on the curve.</figcaption></figure>
+    <figure><img loading="lazy" src="img/g-volt.webp" width="510" height="405" alt="Oscilloscope view of three line voltages"><figcaption>The oscilloscope: three line voltages, 230 V.</figcaption></figure>
+    <figure><img loading="lazy" src="img/g-phasor.webp" width="510" height="495" alt="Phasor diagram of the line voltages and the current"><figcaption>The same voltages as phasors, with the current lagging behind.</figcaption></figure>
+  </div>
+  <p class="gr-n">Matplotlib, the Python plotting library used in published papers, draws every graph. It runs inside the app, so there is nothing else to install.</p>
+</section>
+
+<section class="class" id="class">
+  <div class="class-h">
+    <h2>One explains. Everyone wires.</h2>
+    <p class="body">One computer opens the class and the others join over the room's own network. No internet needed. These four screens come from one class, running at the same moment.</p>
+  </div>
+  <div class="room" id="room">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <figure class="doc"><img loading="lazy" src="img/c/doctor.webp" width="1800" height="1080" alt="The lecturer's screen with a running bench and a list of three students, one marked Needs help"><figcaption><b>The lecturer</b> runs the bench on the projector and sees how far each student is. Student Three needs help.</figcaption></figure>
+    <figure class="stu"><img loading="lazy" src="img/c/s1.webp" width="1200" height="720" alt="A student's screen following the lecturer's bench"><figcaption><b>Student One</b> follows the lecturer's bench, live.</figcaption></figure>
+    <figure class="stu"><img loading="lazy" src="img/c/s2.webp" width="1200" height="720" alt="A student's own bench in dark mode with the motor in star"><figcaption><b>Student Two</b> already runs the motor in star, on their own bench.</figcaption></figure>
+    <figure class="stu"><img loading="lazy" src="img/c/s3.webp" width="1200" height="720" alt="A student's bench with a missing cable and a raised hand"><figcaption><b>Student Three</b> lost a phase, and raised a hand.</figcaption></figure>
+  </div>
+  <div class="code"><p class="code-n" data-ui>S22-262-JCR</p><p>Write the class code on the board. Students type it, and they are in.</p></div>
+  <div class="tools">
+    <figure><img loading="lazy" src="img/c/quiz.webp" width="1200" height="720" alt="Quiz results: points of three students and the share of right answers for each question"></figure>
+    <dl>
+      <div><dt>Give a quiz</dt><dd>Each student gets different numbers, and the app marks it. The answers stay on the lecturer's computer until the results are shown.</dd></div>
+      <div><dt>Hide a fault</dt><dd>Every student gets the same broken bench and a multimeter. Nothing on the screen gives the fault away.</dd></div>
+      <div><dt>Work in groups</dt><dd>Two or more students wire one bench together, each on their own screen.</dd></div>
+      <div><dt>Send a recording</dt><dd>Record the wiring once. Students replay it step by step on their own.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="rep" id="report">
+  <div class="rep-t">
+    <h2>The report starts itself.</h2>
+    <p>Your readings become a full lab report: cover, contents, aim, apparatus, theory, connection diagram, procedure, tables, calculations, graphs, discussion. You can edit every text and save it as PDF or Word.</p>
+    <p>The conclusion is a draft until you write your own, and the app keeps reminding you.</p>
+    <a class="link" href="media/sample-report.pdf">Open this sample report (PDF, 1.1 MB)</a>
+  </div>
+  <div class="pages" id="pages" tabindex="0" role="region" aria-label="The nine pages of a sample report"></div>
+</section>
+
+<section class="dl" id="download">
+  <svg class="ends" id="ends" aria-hidden="true"></svg>
+  <div class="dl-a">
+    <h2>Put the lab on your own desk.</h2>
+    <a class="btn big" data-installer href="#download">Download the installer</a>
+    <p class="dl-v">Version <span data-v>1.11.0</span>, <span data-size>126 MB</span>. Windows 10 or 11, 64-bit.</p>
+    <p id="soon" hidden></p>
+  </div>
+  <div class="dl-b">
+    <h3>Install it</h3>
+    <ol>
+      <li>Open the file you downloaded.</li>
+      <li>Windows will probably show “Windows protected your PC”. The app has no paid signing certificate yet, so Windows does not know it. If you downloaded it from this page, press <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Choose where to install, then sign up with your email. After the first sign-in the lab also works without internet.</li>
+    </ol>
+    <h3>After that</h3>
+    <p>You will not need this page again. The app finds new versions by itself, and most are about 1.3 MB.</p>
+    <details><summary>Check the file</summary><p>SHA-256 of the installer. In PowerShell, <code>Get-FileHash</code> must give the same.</p><p class="sha"><code data-sha></code></p></details>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Before you ask.</h2>
+  <div class="qs">
+    <details name="q"><summary>Is it finished?</summary><p>It is an early version. All 49 experiments pass their tests, but the installer has run on few Windows computers so far. New versions come often.</p></details>
+    <details name="q"><summary>Do I get all 49 experiments right away?</summary><p>No. A student account starts with an empty bench and all 41 units. Ready experiments appear when a lecturer shares them with you or opens them in class.</p></details>
+    <details name="q"><summary>Are the numbers real?</summary><p>The circuit is really solved, with the ratings of each machine. Makers do not publish everything, winding resistances for example, so some values are estimates. The app marks each value as catalogue, calculated or estimate. You can type in your own test results instead.</p></details>
+    <details name="q"><summary>Does it replace the real lab?</summary><p>No. It lets everyone practise before and after their turn. Readings in a report are marked as coming from the simulator.</p></details>
+    <details name="q"><summary>Do I need the internet?</summary><p>For the download, the sign-up and the first sign-in. After that the lab works offline, and a class only needs the computers to be on the same network.</p></details>
+    <details name="q"><summary>What does it keep about me?</summary><p>Your account's email address, and the benches and results you save, so they follow you to another computer. They are stored with Google Firebase in Europe. Lab reports stay on your computer.</p></details>
+    <details name="q"><summary>Is there a Mac or phone version?</summary><p>Not now. It runs on 64-bit Windows.</p></details>
+    <details name="q"><summary>Is this made by Terco?</summary><p>No. This is an independent project. It is not made, sponsored or approved by Terco AB or Powertek. Their names and model numbers only say which real equipment a drawing represents.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="flogo" src="img/logo.svg" alt="" width="320" height="320" loading="lazy">
+  <div><p class="fname">Terco Lab Bench</p>
+  <p><a href="#download">Download</a><a href="#equipment">Equipment</a><a href="#experiments">Experiments</a><a href="#class">Class</a><a href="#questions">Questions</a></p>
+  <p class="fine">An independent project, not affiliated with Terco AB or Powertek. All names belong to their owners. All pictures on this page are from the app.</p></div>
+</footer>
+
+<dialog id="unit" aria-labelledby="ut"><button class="x plain" type="button" id="ux">Close</button><div class="ud"><img id="ui" alt=""><div><h3 id="ut"></h3><p id="us"></p><table id="up"></table><p class="un" id="un"></p></div></div></dialog>
+<script src="data.js"></script><script src="release.js"></script><script src="bench.js"></script><script src="main.js"></script>
+</body>
+</html>
