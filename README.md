@@ -6,6 +6,9 @@ Plain HTML, CSS and JavaScript, with no build step. Open it through a local serv
 1. Attach it to a new release in `terco-lab-bench-updates`, always under the name `Terco-Lab-Bench-Setup.exe`.
 2. Change the version, size and SHA-256 in `release.js`. The download link itself stays the same. `ready:false` hides the link while no installer is there.
 
+## Before every commit
+Run `./stamp.sh`. Without it, visitors may keep seeing the old style or scripts from their browser.
+
 ## Files
 - `index.html`: the page. Five calm screens: start, bench, equipment, class code, download.
 - `lab.html` and `lab.js`: the second page with all units and experiments, filled from `data.js`
