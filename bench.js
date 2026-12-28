@@ -3,14 +3,17 @@
 (() => {
   const RUN = { 0: ['2.789', '71.3', 1498], 25: ['3.001', '471.9', 1482], 50: ['3.557', '882.1', 1465], 75: ['4.350', '1.30k', 1447], 100: ['5.296', '1.74k', 1427] };
   const COL = ['#e0342b', '#f2c21b', '#2f7be8'], NAME = ['red', 'yellow', 'blue'], T = ['U1', 'V1', 'W1'];
-  const wide = { W: 1400, H: 700, pack: [0, 10], meter: [640, 20], motor: [975, 300], rest: [[928, 418], [928, 484], [928, 550]] };
-  const tall = { W: 640, H: 945, pack: [38, 0], crop: 440, meter: [5, 465], motor: [225, 565], rest: [[330, 500], [410, 522], [490, 500]] };
+  const wide = { W: 1400, H: 750, pack: [0, 60], meter: [640, 70], motor: [975, 350], rest: [[940, 478], [940, 544], [940, 610]], up: [70, 92, 114] };
+  const tall = { W: 640, H: 945, pack: [38, 0], crop: 440, meter: [5, 465], motor: [225, 565], rest: [[330, 500], [410, 522], [490, 500]], up: [60, 60, 60] };
   const $ = id => document.getElementById(id), svg = $('world'), say = $('say'), sw = $('sw'), ld = $('ld'), mq = matchMedia('(max-width:1000px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const S = { at: [null, null, null], on: false, load: 0, pick: -1, trip: 0, ran: false, rev: false }; let L, pos, drag = null, timer = 0;
   const add = (p, q) => [p[0] + q[0], p[1] + q[1]];
   const PK = { aL1: [178, 92], aL2: [218, 92], aL3: [258, 92] }, MT = { Ii: [40, 26], Io: [80, 26], V1: [130, 26], V2: [165, 26], V3: [200, 26] }, MO = { W2: [155, 40], U2: [255, 40], V2: [305, 40], U1: [155, 80], V1: [255, 80], W1: [305, 80] };
   const from = i => i ? add(L.pack, PK['aL' + (i + 1)]) : add(L.meter, MT.Io), sock = t => add(L.motor, MO[t]);
   const path = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], g = Math.min(150, Math.hypot(dx, dy) * .28) + 18; return `M${a} C${a[0] + dx * .25},${a[1] + dy * .25 + g} ${a[0] + dx * .75},${a[1] + dy * .75 + g} ${b}`; };
+  // into the meter from above, and out of it over the top and down its right side, so that no cable covers its screen
+  const over = (a, b, up) => `M${a} C${a[0] + (b[0] - a[0]) * .2},${Math.min(a[1], b[1]) - up} ${b[0]},${b[1] - up} ${b}`;
+  const out = (a, b) => { const x = L.meter[0] + 262, y = a[1] + 40; if (b[1] < y + 30 && b[0] > x) return `M${a} C${a[0]},${a[1] - 90} ${b[0] - 20},${b[1] - 90} ${b}`; return `M${a} C${a[0]},${a[1] - 78} ${x},${a[1] - 78} ${x},${y} C${x},${y + Math.max(60, (b[1] - y) * .8)} ${b[0] - 70},${b[1] + 46} ${b}`; };
   const wire = (d, c, cls = '') => `<g class="w ${cls}"><path class="halo" d="${d}" stroke="${c}"/><path class="edge" d="${d}"/><path class="core" d="${d}" stroke="${c}"/><path class="cur" d="${d}"/></g>`;
   const img = (n, p, w, h) => `<image href="img/${n}.webp" x="${p[0] - 20}" y="${p[1] - 20}" width="${w + 40}" height="${h + 40}"/>`;
   function build() {
@@ -18,11 +21,11 @@
     const [px, py] = L.pack, pk = n => L.crop ? `<svg x="${px - 20}" y="${py}" width="600" height="${L.crop}" viewBox="0 20 600 ${L.crop}"><image href="img/${n}.webp" width="600" height="720"/></svg>` : img(n, L.pack, 560, 680);
     const [mx, my] = L.meter, [ox, oy] = L.motor, m = k => add(L.meter, MT[k]), p = k => add(L.pack, PK[k]);
     pos = S.at.map((t, i) => t ? sock(t) : [...L.rest[i]]);
-    svg.innerHTML = `<g>${pk('pack0')}</g><g class="on1">${pk('pack1')}</g>${img('meter', L.meter, 240, 470)}${img('motor', L.motor, 420, 370)}
+    svg.innerHTML = `<g>${pk('pack0')}</g><g class="on1">${pk('pack1')}</g>${img('motor', L.motor, 420, 370)}<g>${[1, 2].map(i => wire('M0 0', COL[i], 'l' + i)).join('')}</g>${img('meter', L.meter, 240, 470)}
       <g class="shaft" style="transform-origin:${ox + 392}px ${oy + 217}px"><circle cx="${ox + 392}" cy="${oy + 217}" r="19" fill="#c9ced1"/><rect x="${ox + 389}" y="${oy + 199}" width="6" height="18" rx="2" fill="#d9241c"/></g>
-      ${wire(path(p('aL1'), m('Ii')), COL[0], 'fixed f0')}${wire(path(m('Ii'), m('V1')), COL[0], 'fixed')}${wire(path(p('aL2'), m('V2')), COL[1], 'fixed')}${wire(path(p('aL3'), m('V3')), COL[2], 'fixed')}
+      ${wire(over(p('aL1'), m('Ii'), L.up[0]), COL[0], 'fixed f0')}${wire(path(m('Ii'), m('V1')), COL[0], 'fixed')}${wire(over(p('aL2'), m('V2'), L.up[1]), COL[1], 'fixed')}${wire(over(p('aL3'), m('V3'), L.up[2]), COL[2], 'fixed')}
       ${wire(path(sock('U1'), sock('W2')), COL[2], 'fixed dl')}${wire(path(sock('V1'), sock('U2')), COL[0], 'fixed dl')}${wire(path(sock('W1'), sock('V2')), COL[1], 'fixed dl')}
-      <g id="loose">${COL.map((c, i) => wire('M0 0', c, 'l' + i)).join('')}</g>
+      <g id="loose">${wire('M0 0', COL[0], 'l0')}</g>
       <g class="lcd"><rect x="${mx + 34}" y="${my + 96}" width="172" height="112" rx="4" fill="#a2b29c"/>${['V', 'A', 'W'].map((u, i) => `<text id="m${i}" x="${mx + 46}" y="${my + 128 + i * 31}">0.0</text><text class="u" x="${mx + 186}" y="${my + 128 + i * 31}">${u}</text>`).join('')}</g>
       <g class="rpm"><rect x="${ox + 2}" y="${oy + 28}" width="100" height="32" rx="4"/><text id="rpm" x="${ox + 52}" y="${oy + 51}">0 rpm</text></g>
       ${T.map(t => { const q = sock(t); return `<g class="tg" data-t="${t}"><circle class="ring" cx="${q[0]}" cy="${q[1]}" r="17"/><circle cx="${q[0]}" cy="${q[1]}" r="24" fill="transparent"/></g>`; }).join('')}
@@ -30,7 +33,7 @@
     draw(); show();
   }
   function draw() {
-    pos.forEach((q, i) => { const g = svg.querySelector('.l' + i), d = path(from(i), q); g.querySelectorAll('path').forEach(e => e.setAttribute('d', d)); const p = $('pl' + i); p.setAttribute('transform', `translate(${q})${S.at[i] && !(drag && drag.i === i) ? ' scale(.62)' : ''}`); p.setAttribute('aria-label', `${NAME[i]} cable, ${S.at[i] ? 'in ' + S.at[i] : 'loose'}. Press Enter to move it to the next socket.`); });
+    pos.forEach((q, i) => { const g = svg.querySelector('.l' + i), d = i ? path(from(i), q) : out(from(0), q); g.querySelectorAll('path').forEach(e => e.setAttribute('d', d)); const p = $('pl' + i); p.setAttribute('transform', `translate(${q})${S.at[i] && !(drag && drag.i === i) ? ' scale(.62)' : ''}`); p.setAttribute('aria-label', `${NAME[i]} cable, ${S.at[i] ? 'in ' + S.at[i] : 'loose'}. Press Enter to move it to the next socket.`); });
   }
   function solve() {
     const n = S.at.filter(Boolean).length;
