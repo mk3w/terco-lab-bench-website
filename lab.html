@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All units and experiments, Terco Lab Bench</title>
+<meta name="description" content="A Windows app of the electrical machines lab. 41 units, 49 wired experiments, real solved readings, and a class mode for the whole room.">
+<meta name="theme-color" content="#1d2124">
+<link rel="canonical" href="https://mk3w.github.io/terco-lab-bench-website/lab.html">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lab">
+<header><a href="./"><img src="img/logo.svg" alt="" width="40" height="40">Terco Lab Bench</a></header>
+<main>
+<section id="units">
+  <h1>Units</h1>
+  <div class="tabs" id="chips" role="group" aria-label="Kind of unit"></div>
+  <div class="wall" id="wall"></div>
+</section>
+<section id="experiments">
+  <h1>Experiments</h1>
+  <div class="tabs" id="tabs" role="group" aria-label="Course"></div>
+  <div class="exp"><div id="elist"></div><div class="eprev" id="eprev"><img id="eimg" alt=""><h3 id="et"></h3><p id="ea"></p></div></div>
+</section>
+<section class="rep"><p>Your readings also become a full lab report. <a href="media/sample-report.pdf">Open a sample report</a> (PDF, 1.1 MB)</p></section>
+</main>
+<footer><p>An independent project. Not made, sponsored or approved by Terco AB or Powertek.</p></footer>
+<dialog id="unit" aria-labelledby="ut"><button class="x plain" type="button" id="ux">Close</button><div class="ud"><img id="ui" alt=""><div><h3 id="ut"></h3><p id="us"></p><table id="up"></table><p class="un" id="un"></p></div></div></dialog>
+<script src="data.js"></script><script src="lab.js"></script>
+</body>
+</html>

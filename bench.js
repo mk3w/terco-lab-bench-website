@@ -5,7 +5,7 @@
   const COL = ['#e0342b', '#f2c21b', '#2f7be8'], NAME = ['red', 'yellow', 'blue'], T = ['U1', 'V1', 'W1'];
   const wide = { W: 1400, H: 700, pack: [0, 10], meter: [640, 20], motor: [975, 300], rest: [[928, 418], [928, 484], [928, 550]] };
   const tall = { W: 640, H: 945, pack: [38, 0], crop: 440, meter: [5, 465], motor: [225, 565], rest: [[330, 500], [410, 522], [490, 500]] };
-  const $ = id => document.getElementById(id), svg = $('world'), say = $('say'), sw = $('sw'), ld = $('ld'), mq = matchMedia('(max-width:760px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const $ = id => document.getElementById(id), svg = $('world'), say = $('say'), sw = $('sw'), ld = $('ld'), mq = matchMedia('(max-width:1000px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   const S = { at: [null, null, null], on: false, load: 0, pick: -1, trip: 0, ran: false, rev: false }; let L, pos, drag = null, timer = 0;
   const add = (p, q) => [p[0] + q[0], p[1] + q[1]];
   const PK = { aL1: [178, 92], aL2: [218, 92], aL3: [258, 92] }, MT = { Ii: [40, 26], Io: [80, 26], V1: [130, 26], V2: [165, 26], V3: [200, 26] }, MO = { W2: [155, 40], U2: [255, 40], V2: [305, 40], U1: [155, 80], V1: [255, 80], W1: [305, 80] };
@@ -47,17 +47,17 @@
     S.at.forEach((t, i) => svg.querySelector('.l' + i).classList.toggle('flowing', !!t && (q.k === 'run' || q.k === 'hum')));
     svg.querySelector('.f0').classList.toggle('flowing', q.k === 'run' || q.k === 'hum' && !!S.at[0]); svg.querySelectorAll('.dl').forEach(e => e.classList.toggle('flowing', q.k === 'run' || q.k === 'hum'));
     document.documentElement.classList.toggle('live', q.k === 'run'); q.v.forEach((t, i) => { $('m' + i).textContent = t; }); spin(q.r);
-    sw.textContent = S.on ? 'LOAD ON' : 'LOAD OFF'; sw.setAttribute('aria-pressed', S.on); $('ldl').hidden = q.k !== 'run'; $('ldo').textContent = S.load + ' %'; $('auto').hidden = q.n === 3; $('redo').hidden = q.n !== 3;
+    sw.textContent = S.on ? 'Switch off' : 'Switch on'; sw.setAttribute('aria-pressed', S.on); $('ldl').hidden = q.k !== 'run'; $('ldo').textContent = S.load + ' %'; $('auto').hidden = q.n === 3; $('redo').hidden = q.n !== 3;
     let m;
-    if (S.trip) m = '<b>The breaker tripped.</b> 28.2 A is too much for its 10 A. Connect the third cable, then switch on again.';
-    else if (q.k === 'hum') { m = '<b>The motor hums and does not turn.</b> A phase is missing, and 28.2 A is heating it. The breaker will not wait long.'; timer = setTimeout(() => { S.on = false; S.trip = 1; show(); }, 5800); }
-    else if (q.k === 'run' && !q.cw) { m = `<b>${q.r} rpm, anticlockwise.</b> Two phases are swapped, so the field turns the other way. The meter cannot tell, but the shaft can.`; S.rev = true; }
-    else if (q.k === 'run' && S.load) m = `<b>${q.r} rpm at ${S.load} % load.</b> The shaft slows only a little, while the line current goes from 2.789 A to ${q.v[1]} A.`;
-    else if (q.k === 'run') m = `<b>${q.r} rpm, clockwise.</b> ${S.rev ? 'Now give it some load.' : 'The whole page has current now. Drag one cable onto another to swap two phases.'}`;
-    else if (q.k === 'off' && q.n === 3) m = 'All three phases are in. Switch the load on.';
+    if (S.trip) m = '<b>The breaker tripped.</b> Connect the third cable and try again.';
+    else if (q.k === 'hum') { m = '<b>The motor hums and does not turn.</b> One phase is missing.'; timer = setTimeout(() => { S.on = false; S.trip = 1; show(); }, 5800); }
+    else if (q.k === 'run' && !q.cw) { m = `<b>${q.r} rpm, anticlockwise.</b> Swapping two cables turned it around.`; S.rev = true; }
+    else if (q.k === 'run' && S.load) m = `<b>${q.r} rpm at ${S.load} % load.</b> The current is now ${q.v[1]} A.`;
+    else if (q.k === 'run') m = `<b>${q.r} rpm, clockwise.</b> ${S.rev ? 'Now give it some load.' : 'It runs. Now swap two cables.'}`;
+    else if (q.k === 'off' && q.n === 3) m = 'All three are in. Switch it on.';
     else if (S.pick >= 0) m = `Now choose <b>U1</b>, <b>V1</b> or <b>W1</b> for the ${NAME[S.pick]} cable.`;
-    else if (q.n) m = `${left === 1 ? 'One cable' : 'Two cables'} left. ${S.on ? 'The supply is already on.' : 'Or switch on now, and see what a missing phase does.'}`;
-    else m = S.on ? 'The meter reads 230 V, but nothing is connected to the motor yet.' : 'This bench works. Drag the three loose cables to <b>U1</b>, <b>V1</b> and <b>W1</b> on the motor, then switch the load on.';
+    else if (q.n) m = `${left === 1 ? 'One cable' : 'Two cables'} left. `;
+    else m = S.on ? 'The supply is on. Now connect the motor.' : 'Drag the three cables to <b>U1</b>, <b>V1</b> and <b>W1</b>.';
     say.innerHTML = m; svg.classList.toggle('choose', S.pick >= 0 || !!drag); [0, 1, 2].forEach(i => $('pl' + i).classList.toggle('sel', S.pick === i));
   }
   function glide(i, to, done) { const a = [...pos[i]], t0 = performance.now(), ms = calm.matches ? 1 : 380, f = t => { const x = Math.min(1, (t - t0) / ms), e = 1 - (1 - x) ** 3; pos[i] = [a[0] + (to[0] - a[0]) * e, a[1] + (to[1] - a[1]) * e]; draw(); if (x < 1) requestAnimationFrame(f); else done && done(); }; requestAnimationFrame(f); }
